@@ -1,0 +1,5 @@
+
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,24 records with no missing values and valid statuses,24 records found with no missing values and valid statuses,PASS,Terminal output from validation.py
+T02,Missing or empty input,Program should detect missing input file,Missing input file detected,PASS,Terminal output from test_missing_input.py
+T03,Constraint violation,Program should reject an invalid application status,Invalid status detected,PASS,Terminal output from test_invalid_status.py

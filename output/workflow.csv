@@ -1,0 +1,8 @@
+
+current_status,next_status,allowed_role,permission
+pending,open,recruiter,update
+pending,closed,recruiter,update
+open,closed,recruiter,update
+closed,pending,recruiter,not_allowed
+pending,open,viewer,not_allowed
+open,closed,viewer,not_allowed
