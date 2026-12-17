@@ -97,3 +97,76 @@ Run the scripts from the main project directory:
 ## 10. Conclusion
 
 The project demonstrates a basic candidate workflow, role-based permission design, data inspection, validation testing, and database schema documentation using Python, CSV, and SQL.
+
+## Recruitment Portal API
+
+### Overview
+A simulated recruitment portal API built using Python and FastAPI. It supports creating applications, listing application records, and updating application statuses.
+
+### Technologies Used
+- Python
+- FastAPI
+- Uvicorn
+- Pydantic
+- CSV
+
+### API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | / | Check API status |
+| POST | /applications | Create an application |
+| GET | /applications | List all applications |
+| PATCH | /applications/{application_id}/status | Update application status |
+
+### Validation Results
+
+| Test Case | Expected Result | Observed Result |
+|---|---|---|
+| Duplicate application ID | 409 Conflict | Passed |
+| Invalid status transition | 400 Bad Request | Passed |
+| Viewer permission restriction | 403 Forbidden | Passed |
+| Successful status update | 200 OK | Passed |
+
+### Status Workflow
+
+- pending → open
+- pending → closed
+- open → closed
+
+Closed applications cannot be reopened.
+
+### Setup and Execution
+
+1. Clone the repository.
+2. Create and activate a Python virtual environment.
+3. Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+4. Start the API from the project root:
+
+```bash
+uvicorn api.main:app --reload
+```
+
+5. Open the interactive API documentation:
+
+http://127.0.0.1:8000/docs
+
+### Input Data
+
+The API loads the supplied synthetic records from `input/practice-data.csv`.
+
+New application records can also be created through the POST endpoint.
+
+### Assumptions and Limitations
+
+- All records are synthetic practice data.
+- Recruiter and viewer permissions are simulated, not real authentication.
+- Application records are stored in memory. Changes made through the API are lost when the server restarts.
+- The original CSV file is preserved.
+- Existing placeholder date values in the supplied CSV are retained as text.
+- The API is intended for local demonstration and testing, not production use.
